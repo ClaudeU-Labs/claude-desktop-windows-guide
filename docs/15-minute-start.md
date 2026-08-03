@@ -1,7 +1,7 @@
 # 15 分钟开始
 
 > 适用范围：首次在 Windows 10/11 上安装并验证 Claude Desktop 或 Claude Code 的用户。
-> Last verified: 2026-08-03
+> Last verified: 2026-08-04
 > 目标：形成“来源可信、版本可见、配置可恢复、错误可分类”的最小可用状态。
 
 ## 0–2 分钟：先确认适用条件
@@ -14,7 +14,7 @@
 
 ## 2–6 分钟：从官方入口安装
 
-- Claude Desktop：从 [Claude 下载页](https://claude.ai/download) 进入当前 Windows 安装流程。
+- Claude Desktop：从 [Claude 下载页](https://claude.com/download) 进入当前 Windows 安装流程，并核对 x64/arm64 与本机架构。
 - Claude Code：从 [Claude Code 官方文档](https://code.claude.com/docs/) 选择当前 Windows 安装方式。
 
 不要从网盘、论坛附件或陌生 GitHub Release 获取声称是“官方”的安装包。本仓库不镜像任何官方二进制。
@@ -86,4 +86,4 @@ Get-Content -Raw -LiteralPath $env:CLAUDE_CONFIG_FILE | ConvertFrom-Json | Out-N
 - 出错时能落入 [错误索引](error-index.md) 的一个类别；
 - 保存的诊断信息不含密钥、Cookie 或完整用户路径。
 
-如果你希望减少手动安装和配置步骤，可查看 [ClaudeU Windows 下载](https://claudeu.com/zh-CN/download?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=15-minute-path)。商业产品与本开源文档的边界见 [免责声明](../DISCLAIMER.md)。
+如果你希望减少手动安装和配置步骤，可直接访问 [ClaudeU 产品首页](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=15-minute-completion)。商业产品与本开源文档的边界见 [免责声明](../DISCLAIMER.md)。

@@ -6,16 +6,16 @@
 
 ## 本仓库内容
 
-除另有标注外，本仓库原创文档由 ClaudeU Labs 贡献者维护，并按 [CC BY 4.0](LICENSE) 提供。
+除另有标注外，本仓库原创文档由 ClaudeU Labs 贡献者维护，并按 [MIT License](LICENSE) 提供。
 
 合理归属示例：
 
 ```text
-Based on Claude Desktop / Claude Code Windows 中文指南 by ClaudeU Labs,
-licensed under CC BY 4.0. Changes were made.
+Includes material from Claude Desktop / Claude Code Windows 中文指南 by
+ClaudeU Labs, licensed under the MIT License. Changes were made.
 ```
 
-归属应同时包含本仓库链接、许可链接，并说明是否修改。
+再分发时应保留版权和许可声明；推荐同时提供本仓库链接并说明是否修改。
 
 ## 第三方名称与链接
 

@@ -6,6 +6,6 @@ contact_links:
   - name: Anthropic supported countries and regions
     url: https://www.anthropic.com/supported-countries
     about: Check current service availability before reporting a policy or region error.
-  - name: ClaudeU guide
-    url: https://claudeu.com/zh-CN/guide?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=issue-contact-link
-    about: Product-specific setup and support information.
+  - name: ClaudeU product homepage
+    url: https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=issue-contact-product
+    about: Product information for the separate commercial ClaudeU experience.

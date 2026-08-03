@@ -1,7 +1,7 @@
 # 安全政策
 
 > 适用范围：本仓库的文档、示例、GitHub 配置和未来只读辅助脚本。
-> Last verified: 2026-08-03
+> Last verified: 2026-08-04
 > 目标：避免公开泄露可利用细节、凭据和用户数据。
 
 ## 报告安全问题
@@ -15,7 +15,7 @@
 
 优先使用 GitHub 仓库的 **Security → Report a vulnerability** 私下报告功能。仓库公开后，维护者应在 GitHub Settings 中启用 Private vulnerability reporting。
 
-如果该入口尚未启用，请通过 [ClaudeU 指南站](https://claudeu.com/zh-CN/guide?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=security-contact) 提供的当前安全联系方式联系维护者；不要在普通表单中粘贴凭据或完整利用代码。
+如果该入口尚未启用，请从 [ClaudeU 产品首页](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=security-contact) 进入当前安全联系方式；不要在普通表单中粘贴凭据或完整利用代码。
 
 ## 报告内容
 

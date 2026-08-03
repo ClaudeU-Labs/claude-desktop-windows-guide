@@ -1,7 +1,7 @@
 # MCP 基础
 
 > 适用范围：第一次为 Claude Desktop 配置 MCP，或 MCP 服务未出现、启动失败、断开连接的 Windows 用户。
-> Last verified: 2026-08-03
+> Last verified: 2026-08-04
 > 目标：用最小、可解释、可撤销的配置验证一个 MCP 服务。
 
 ## MCP 是什么
@@ -56,6 +56,20 @@ Model Context Protocol（MCP）让客户端通过定义明确的接口连接本�
 8. 先调用只读、低风险工具；
 9. 失败则恢复配置，不同时添加第二个服务。
 
+## MCP 生命周期检查
+
+| 阶段 | 可观察结果 | 失败时先看 |
+| --- | --- | --- |
+| 配置发现 | 客户端识别到 server 名称 | 实际配置文件与 JSON 结构 |
+| 命令解析 | 桌面进程能找到 `command` | PATH、运行时与完整重启 |
+| 进程启动 | 子进程保持运行并输出协议数据 | 参数、工作目录、标准错误 |
+| 协议初始化 | 客户端与 server 完成能力协商 | 客户端、server 与协议版本 |
+| 工具发现 | 预期工具列表出现 | server 配置、权限和依赖 |
+| 工具调用 | 最小只读调用成功 | 输入、授权、网络与服务日志 |
+| 停用清理 | 配置、进程和凭据可撤销 | 卸载说明与凭据轮换 |
+
+“server 名称出现”只能证明前几个阶段的一部分，不能证明工具安全或全部功能可用。
+
 ## 常见故障
 
 | 症状 | 优先检查 |
@@ -81,4 +95,4 @@ Model Context Protocol（MCP）让客户端通过定义明确的接口连接本�
 
 提供服务名称、来源链接、版本、启动命令名称、错误类型和脱敏日志。隐藏参数中的 Token、内部地址、用户名和本地项目名。参见 [日志与隐私](logs-and-privacy.md)。
 
-更多中文配置说明可查看 [ClaudeU 指南](https://claudeu.com/zh-CN/guide?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=mcp-basics)。
+如果你希望减少 MCP 与 Windows 环境的手动配置工作，可访问 [ClaudeU 产品首页](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=mcp-basics-footer)。

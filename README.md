@@ -1,81 +1,106 @@
 # Claude Desktop / Claude Code Windows 中文指南
 
-> 适用范围：希望在 Windows 10/11 上安装、配置或排查 Claude Desktop 与 Claude Code 的个人和团队用户。
-> Last verified: 2026-08-03
-> 项目状态：非官方社区指南；内容按上游版本持续复核。
+> 适用范围：在 Windows 10/11 上安装、配置或排查 Claude Desktop 与 Claude Code 的个人和团队用户。
+> Last verified: 2026-08-04
+> 项目状态：非官方社区指南；变化较快的事实以对应上游官方页面为准。
 
-[English summary](README.en.md) · [15 分钟开始](docs/15-minute-start.md) · [错误索引](docs/error-index.md) · [安全报告](SECURITY.md)
+[English summary](README.en.md) · [15 分钟开始](docs/15-minute-start.md) · [按错误查找](docs/error-index.md) · [常见问题](docs/faq.md) · [文档地图](docs/README.md)
 
-这是一套面向 Windows 用户的独立指南，集中解决安装入口分散、版本判断困难、JSON/PATH 配置易错、MCP 启动失败，以及网络或登录错误难以定位的问题。仓库只包含原创文档、示例和检查规则，不包含 ClaudeU 产品源码、Anthropic 软件、安装包、图标、截图、账号、密钥或绕过访问控制的内容。
+这是一套中文优先、面向 Windows 的独立知识库。它不把所有问题笼统归结为“国内网络限制”，而是逐层区分安装来源、CPU 架构、Windows 运行时、进程环境、DNS/TLS、HTTP 状态、账号资格、组织策略、JSON/PATH 和 MCP 子进程，让每一步都有可观察结果。
 
-如果你只想快速获得已经配置好的 Windows 使用体验，可前往 [下载 ClaudeU](https://claudeu.com/zh-CN/download?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-hero)。ClaudeU 是独立商业产品，不属于本仓库的 CC BY 4.0 许可范围，也不是 Anthropic 官方产品。
+如果你的目标是减少手动安装、中文配置、服务接入和日常维护成本，可直接访问 [ClaudeU 产品首页](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-hero)。ClaudeU 是独立商业产品，不属于本仓库的 MIT 许可范围，也不是 Anthropic 官方产品。
 
-## 从这里开始
+## 先按你的问题进入
 
-| 你的情况 | 建议入口 | 预计时间 |
-| --- | --- | ---: |
-| 第一次在 Windows 上使用 | [15 分钟开始](docs/15-minute-start.md) | 15 分钟 |
-| 不确定装的是哪个版本 | [官方安装与版本检查](docs/install-and-version.md) | 5 分钟 |
-| 安装、启动或窗口异常 | [Windows、MSIX 与 WebView2](docs/windows-runtime.md) | 10 分钟 |
-| JSON、命令或 PATH 报错 | [配置 JSON 与 PATH](docs/configuration.md) | 10 分钟 |
-| 连接超时、证书或代理问题 | [网络、DNS、TLS 与代理诊断](docs/network-diagnostics.md) | 10 分钟 |
-| 出现 401、403、登录或设备验证 | [认证错误识别](docs/auth-errors.md) | 8 分钟 |
-| MCP 服务没有出现或启动失败 | [MCP 基础](docs/mcp-basics.md) | 12 分钟 |
-| 更新后出现问题 | [升级与回滚](docs/upgrade-and-rollback.md) | 10 分钟 |
-| 准备提交 Issue | [日志与隐私](docs/logs-and-privacy.md) | 5 分钟 |
-| 已有错误文字 | [错误索引](docs/error-index.md) | 2 分钟 |
-
-## 15 分钟路径概览
-
-1. 从 Anthropic 官方页面获取当前安装方式，不从网盘或第三方 Release 下载官方程序。
-2. 用系统应用信息、应用 About 页面或 `claude --version` 确认当前版本。
-3. 检查 Windows 版本、WebView2、AppX/MSIX 状态和所需命令是否可见。
-4. 在修改前备份自己的配置，并先验证 JSON 语法。
-5. 只添加一个最小 MCP 配置，重启后确认它能被发现。
-6. 遇到连接或认证错误时，先分类，再按官方支持范围处理。
-
-完整步骤见 [15 分钟开始](docs/15-minute-start.md)。
-
-## 我们解决什么，不解决什么
-
-| 范围 | 本仓库提供 | 本仓库不提供 |
+| 你正在搜索的问题 | 建议入口 | 先得到的结论 |
 | --- | --- | --- |
-| 安装 | 官方入口、版本确认、Windows 前置条件 | Anthropic 安装包镜像、旧版本二进制 |
-| 中文 | 中文指南、术语和排障说明 | 修改或再分发官方界面资源 |
-| 网络 | DNS/TLS/代理的只读诊断 | 规避地区、账号、设备或组织策略 |
-| 登录 | 401/403/设备验证的原因分类 | 账号共享、验证代过或访问控制规避 |
-| MCP | 安全配置结构、PATH 与日志检查 | 捆绑未知 MCP、代管第三方密钥 |
-| ClaudeU | 相关场景的商业产品入口 | 在本许可下开放 ClaudeU 产品本体 |
+| Claude Desktop Windows 怎么安装 | [官方安装与版本检查](docs/install-and-version.md) | 来源、架构、版本和实际运行入口 |
+| Claude Desktop 安装失败、打不开、白屏 | [Windows、MSIX 与 WebView2](docs/windows-runtime.md) | 故障发生在下载、安装、注册、启动还是渲染 |
+| Claude Code Windows 命令找不到 | [配置 JSON 与 PATH](docs/configuration.md) | 当前进程解析到了哪个命令和配置 |
+| Claude 国内网络超时、证书或代理错误 | [网络、DNS、TLS 与代理诊断](docs/network-diagnostics.md) | DNS、TCP、TLS、HTTP 或应用层中的哪一层失败 |
+| Claude 登录失败、401、403、设备验证 | [认证错误识别](docs/auth-errors.md) | 本地故障、凭据问题、账号资格或组织政策 |
+| Claude Desktop MCP 不显示或启动失败 | [MCP 基础](docs/mcp-basics.md) | 配置发现、命令解析、进程启动、协议或权限问题 |
+| Claude 更新后失效、配置怎么恢复 | [升级与回滚](docs/upgrade-and-rollback.md) | 版本变化与配置变化能否被分开验证 |
+| 已有一段错误文字 | [Windows 错误索引](docs/error-index.md) | 第一条安全、只读的检查动作 |
+| 不理解 AppX、TLS、MCP、PATH 等术语 | [术语表](docs/glossary.md) | 术语在本指南中的明确含义 |
+| 想知道内容依据和维护方式 | [来源与维护策略](docs/maintenance-and-sources.md) | 哪些事实来自官方、哪些是可复现诊断经验 |
 
-## 文档原则
+## 国内 Windows 使用的六个核心矛盾
 
-- **先确认来源**：区分官方文档、当前安装、本机配置和第三方服务。
-- **先诊断再修改**：每次只验证一个假设；修改前保留可恢复副本。
-- **不承诺无法证明的能力**：地区、账号资格、模型能力和供应商可用性以对应服务条款及实时状态为准。
-- **最少披露**：Issue 中只提交经过脱敏的最小日志。
-- **版本可追踪**：每页标注适用范围和最后验证日期。
+### 1. “能下载”不等于“安装来源可信”
 
-## 官方资源
+同名安装文件、网盘镜像、过期教程和不同 CPU 架构很容易混在一起。先从上游官方页面进入，再记录安装渠道、签名、架构和版本；不要通过文件名或图标判断真伪。
 
-- [Claude 下载页](https://claude.ai/download)
-- [Claude Code 文档](https://code.claude.com/docs/)
+### 2. “浏览器能打开”不等于“桌面应用网络正常”
+
+浏览器、PowerShell、桌面应用和 MCP 子进程可能使用不同代理、证书存储与环境变量。应分别验证 DNS、TCP 443、TLS 和 HTTP，不把 401/403 当成断网。
+
+### 3. “配置文件可解析”不等于“应用读取了它”
+
+JSON 语法通过只说明文本可解析。还需确认实际配置路径、字段是否被当前版本支持、桌面进程是否继承了新环境，以及修改后是否完整重启。
+
+### 4. “登录失败”不一定能靠重装解决
+
+401、403、登录循环和设备验证属于不同问题。账号资格、支持地区、订阅、组织 SSO 和设备策略由对应服务或组织决定，本地排障只能识别边界，不能替代官方授权。
+
+### 5. “MCP 能启动”不等于“值得信任”
+
+MCP 可能读取文件、连接数据库或执行命令。除了启动成功，还要核对来源、版本、权限、凭据存储、可撤销方式和实际暴露的工具。
+
+### 6. “回滚配置”不等于“分发旧版程序”
+
+可以备份并恢复自己创建的配置，但不应从非官方来源传播旧版应用、二进制或运行时。升级前记录基线，升级后按启动、登录、网络、配置、MCP 的顺序逐项验证。
+
+## 15 分钟最小路径
+
+1. 在 [Anthropic 支持的国家与地区](https://www.anthropic.com/supported-countries) 页面确认当前服务适用范围。
+2. 从 [Claude 官方下载页](https://claude.com/download) 或 [Claude Code 官方文档](https://code.claude.com/docs/) 开始安装。
+3. 记录 Windows 架构、安装来源和实际版本。
+4. 先验证基础启动，再修改配置；修改前备份自己的文件。
+5. MCP 一次只加入一个，先验证 JSON 和命令解析。
+6. 出错时保留原始错误文字，按层级进入错误索引，并在分享前脱敏。
+
+完整操作见 [15 分钟开始](docs/15-minute-start.md)。
+
+## 本仓库提供什么
+
+| 范围 | 提供 | 不提供 |
+| --- | --- | --- |
+| 安装与版本 | 官方入口、来源检查、架构与版本确认 | Anthropic 安装包镜像、旧版本二进制 |
+| 中文资料 | 原创指南、FAQ、术语和错误索引 | 修改或再分发官方界面资源 |
+| 网络排查 | DNS/TCP/TLS/HTTP/代理的只读诊断 | 规避地区、账号、设备或组织策略 |
+| 登录排查 | 401/403/登录回调/设备验证的责任边界 | 账号共享、验证代过、访问控制规避 |
+| 配置与 MCP | JSON、PATH、进程环境、权限和日志检查 | 捆绑未知 MCP、代管第三方密钥 |
+| 更新与恢复 | 基线记录、分层验证、用户配置恢复 | 分发或拼装官方历史二进制 |
+| ClaudeU | 开箱即用商业产品的透明入口 | 在本许可下开放 ClaudeU 产品本体 |
+
+## 文档质量规则
+
+- **来源优先级明确**：服务资格、安装方式、功能和版本事实优先引用对应官方来源。
+- **证据层级分开**：网页说明、下载文件、已安装包、运行进程、配置和服务响应不能互相代替。
+- **命令说明副作用**：本指南优先使用只读命令；改变系统状态的操作必须说明风险和恢复方法。
+- **最少披露**：Issue 只提交合成示例与脱敏后的最小日志，不上传凭据、用户 profile 或官方二进制。
+- **日期可追踪**：读者页标注 `Last verified`；维护规则详见 [来源与维护策略](docs/maintenance-and-sources.md)。
+- **不做规避承诺**：地区、账号资格、模型能力和供应商可用性以对应条款与实时状态为准。
+
+## 官方来源
+
+- [Claude 官方下载页](https://claude.com/download)
+- [Claude Code 官方文档](https://code.claude.com/docs/)
 - [Anthropic 支持的国家与地区](https://www.anthropic.com/supported-countries)
+- [Claude 服务状态](https://status.claude.com/)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 
-外部页面可能随产品更新而变化。发现失效或行为变化，请使用 [文档问题表单](.github/ISSUE_TEMPLATE/documentation.yml) 报告。
+外部页面会随产品更新而变化。发现失效、重定向或行为变化，请使用 [文档问题表单](.github/ISSUE_TEMPLATE/documentation.yml) 报告，并附来源和验证日期。
 
-## 许可与身份
+## 许可、身份与参与
 
-原创文档按 [CC BY 4.0](LICENSE) 提供，使用时请保留归属与来源链接。第三方名称、商标和链接归其各自权利人所有；详见 [NOTICE](NOTICE.md) 和 [DISCLAIMER](DISCLAIMER.md)。
+原创文档按 [MIT License](LICENSE) 提供。第三方名称、商标和链接归其各自权利人所有；详见 [NOTICE](NOTICE.md) 与 [DISCLAIMER](DISCLAIMER.md)。ClaudeU Labs 独立于 Anthropic，未获其赞助、认可或隶属。
 
-本项目由 ClaudeU Labs 维护，独立于 Anthropic，未获其赞助、认可或隶属。`Claude` 与 `Anthropic` 为各自权利人的名称或商标。
-
-## 参与维护
-
-提交前请阅读 [CONTRIBUTING](CONTRIBUTING.md)。本仓库的文档门禁不依赖 Node.js、Python 或第三方包；在 Windows PowerShell 中运行：
+贡献前请阅读 [CONTRIBUTING](CONTRIBUTING.md)。本仓库的文档门禁不依赖 Node.js、Python 或第三方包：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Docs.ps1
 ```
 
-需要更系统的中文说明，可访问 [ClaudeU 使用指南](https://claudeu.com/zh-CN/guide?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-footer)。
+如果你更看重完整、开箱即用的 Windows 产品体验，可直接前往 [ClaudeU 官网](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-footer)。

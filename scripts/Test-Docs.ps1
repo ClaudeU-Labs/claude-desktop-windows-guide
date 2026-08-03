@@ -34,8 +34,25 @@ foreach ($file in $metadataFiles) {
     if ($content -notmatch '(?ms)^# .+?\r?\n\r?\n> .+?\r?\n> Last verified:') {
         Add-Failure "$relative is missing an applicability statement."
     }
-    if ($content -notmatch '(?m)^> Last verified: 2026-08-03\s*$') {
-        Add-Failure "$relative is missing the required Last verified date."
+    $dateMatch = [regex]::Match($content, '(?m)^> Last verified: (\d{4}-\d{2}-\d{2})\s*$')
+    if (-not $dateMatch.Success) {
+        Add-Failure "$relative is missing an ISO Last verified date."
+    }
+    else {
+        try {
+            $verifiedDate = [datetime]::ParseExact(
+                $dateMatch.Groups[1].Value,
+                'yyyy-MM-dd',
+                [Globalization.CultureInfo]::InvariantCulture
+            )
+            # Allow one calendar day for contributors west/east of the UTC date boundary.
+            if ($verifiedDate.Date -gt [datetime]::UtcNow.Date.AddDays(1)) {
+                Add-Failure "$relative has a future Last verified date."
+            }
+        }
+        catch {
+            Add-Failure "$relative has an invalid Last verified date."
+        }
     }
 }
 
@@ -70,6 +87,19 @@ foreach ($file in $textFiles) {
     foreach ($entry in $secretPatterns.GetEnumerator()) {
         if ($content -match $entry.Value) {
             Add-Failure "$relative contains a possible secret: $($entry.Key)."
+        }
+    }
+
+    if ($content -match 'https://claudeu\.com/(?:[a-z]{2}-[A-Z]{2}/)?(?:download|guide)(?:[/?#])') {
+        Add-Failure "$relative links to a retired ClaudeU campaign landing path."
+    }
+
+    $claudeuLinks = [regex]::Matches($content, 'https://claudeu\.com/[^\s)>"'']*')
+    foreach ($claudeuLink in $claudeuLinks) {
+        $url = $claudeuLink.Value.TrimEnd('.', ',', ';')
+        $isTrackedHomepage = $url -match '^https://claudeu\.com/\?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=[a-z0-9-]+$'
+        if (-not $isTrackedHomepage) {
+            Add-Failure "$relative contains an unsupported ClaudeU destination: $url"
         }
     }
 
@@ -118,6 +148,9 @@ $requiredFiles = @(
     'DISCLAIMER.md',
     'SECURITY.md',
     'CONTRIBUTING.md',
+    'docs/faq.md',
+    'docs/glossary.md',
+    'docs/maintenance-and-sources.md',
     '.github/ISSUE_TEMPLATE/bug-report.yml',
     '.github/ISSUE_TEMPLATE/documentation.yml',
     '.github/ISSUE_TEMPLATE/config.yml',
@@ -127,6 +160,20 @@ $requiredFiles = @(
 foreach ($relative in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relative))) {
         Add-Failure "Missing required file: $relative"
+    }
+}
+
+$readme = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $repoRoot 'README.md')
+foreach ($requiredReadmeText in @(
+    'https://claude.com/download',
+    'docs/faq.md',
+    'docs/glossary.md',
+    'docs/maintenance-and-sources.md',
+    'utm_content=readme-hero',
+    'utm_content=readme-footer'
+)) {
+    if ($readme -notmatch [regex]::Escape($requiredReadmeText)) {
+        Add-Failure "README.md is missing required navigation or funnel text: $requiredReadmeText"
     }
 }
 

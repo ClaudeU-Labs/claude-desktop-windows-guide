@@ -1,7 +1,7 @@
 # 官方安装与版本检查
 
 > 适用范围：需要确认安装来源、产品类型、当前版本或命令解析位置的 Windows 用户。
-> Last verified: 2026-08-03
+> Last verified: 2026-08-04
 > 原则：先确认“装了什么、从哪里装、实际运行哪个”，再做修复。
 
 ## 区分两个入口
@@ -11,7 +11,16 @@
 | Claude Desktop | Windows 桌面应用 | Windows 已安装应用、应用 About 页面 |
 | Claude Code | 终端或编辑器工作流 | `claude --version`、`where.exe claude` |
 
-产品命名和安装方式可能随上游更新而变化。以 [Claude 下载页](https://claude.ai/download) 和 [Claude Code 文档](https://code.claude.com/docs/) 的当前说明为准。
+产品命名和安装方式可能随上游更新而变化。以 [Claude 下载页](https://claude.com/download) 和 [Claude Code 文档](https://code.claude.com/docs/) 的当前说明为准。官方 Claude 下载页当前分别列出 Windows 与 Windows arm64 入口；选择前先确认本机架构，不要只根据电脑品牌判断。
+
+## 国内 Windows 用户容易混淆的四件事
+
+| 容易混淆 | 正确区分 |
+| --- | --- |
+| 能找到下载链接 = 来源可信 | 必须从官方页面进入，并核对发布者、签名与安装渠道 |
+| 安装完成 = 当前运行的是新版本 | 还要检查运行进程和命令解析位置 |
+| Claude Desktop = Claude Code | 桌面应用和终端工具有不同入口、版本与配置边界 |
+| 页面打不开 = 安装包损坏 | 先区分下载网络、安装、包注册和启动阶段 |
 
 ## 安装来源检查
 
@@ -24,6 +33,19 @@
 5. 运行中的进程是否来自已安装位置。
 
 不要仅凭文件名、图标或下载页面文案判断来源。不要把官方安装文件上传到 Issue。
+
+建议为自己的环境保留一条不含敏感信息的来源记录：
+
+```text
+Product: Claude Desktop | Claude Code
+Official entry page: <URL>
+Install channel: <store / app installer / official documented method>
+Windows architecture: <x64 / arm64>
+Installed version: <version>
+Verified on: <YYYY-MM-DD>
+```
+
+这里记录的是来源链，不是安装包副本。不要把二进制、签名证书或受保护安装目录提交到仓库。
 
 ## Claude Code 版本与命令解析
 
