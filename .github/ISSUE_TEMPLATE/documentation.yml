@@ -1,0 +1,51 @@
+name: Documentation correction
+description: Report an outdated fact, broken link, unclear instruction, or missing Windows scenario.
+title: "[Docs]: "
+labels:
+  - documentation
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      placeholder: "Relative file path or public URL"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Problem type
+      options:
+        - Outdated upstream behavior
+        - Broken link
+        - Incorrect command
+        - Ambiguous wording
+        - Missing Windows scenario
+        - Accessibility or translation
+        - Product or license boundary
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What is wrong or unclear
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Current evidence
+      description: Prefer an official source, product version, date, and minimal reproduction. Do not include private data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed correction
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Publication check
+      options:
+        - label: This report contains no credentials, personal data, private source, logs with secrets, or third-party binaries.
+          required: true

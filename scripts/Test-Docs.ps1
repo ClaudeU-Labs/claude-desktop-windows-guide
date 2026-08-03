@@ -1,0 +1,160 @@
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = 'Stop'
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$failures = [System.Collections.Generic.List[string]]::new()
+
+function Add-Failure {
+    param([Parameter(Mandatory)][string]$Message)
+    $failures.Add($Message)
+}
+
+function Get-RelativePath {
+    param([Parameter(Mandatory)][string]$Path)
+    return $Path.Substring($repoRoot.Length).TrimStart([char[]]'\/')
+}
+
+$textFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File |
+    Where-Object { $_.Extension -in @('.md', '.yml', '.yaml') }
+
+$metadataFiles = @(
+    Get-Item -LiteralPath (Join-Path $repoRoot 'README.md')
+    Get-Item -LiteralPath (Join-Path $repoRoot 'README.en.md')
+    Get-Item -LiteralPath (Join-Path $repoRoot 'NOTICE.md')
+    Get-Item -LiteralPath (Join-Path $repoRoot 'DISCLAIMER.md')
+    Get-Item -LiteralPath (Join-Path $repoRoot 'SECURITY.md')
+    Get-Item -LiteralPath (Join-Path $repoRoot 'CONTRIBUTING.md')
+    Get-ChildItem -LiteralPath (Join-Path $repoRoot 'docs') -Filter '*.md' -File
+)
+
+foreach ($file in $metadataFiles) {
+    $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
+    $relative = Get-RelativePath -Path $file.FullName
+    if ($content -notmatch '(?ms)^# .+?\r?\n\r?\n> .+?\r?\n> Last verified:') {
+        Add-Failure "$relative is missing an applicability statement."
+    }
+    if ($content -notmatch '(?m)^> Last verified: 2026-08-03\s*$') {
+        Add-Failure "$relative is missing the required Last verified date."
+    }
+}
+
+$forbiddenPatterns = [ordered]@{
+    'circumvention-marketing' = '免翻墙|突破地区限制|绕过地区限制|破解\s*Claude'
+    'false-guarantee' = '永不封号|零封号风险|无需任何限制|100%\s*稳定'
+    'false-affiliation' = '官方中文版|Anthropic\s*官方合作|开源版\s*ClaudeU|国内直连\s*Claude'
+}
+
+$secretPatterns = [ordered]@{
+    'anthropic-key' = 'sk-ant-[A-Za-z0-9_-]{12,}'
+    'github-token' = 'gh[pousr]_[A-Za-z0-9]{20,}'
+    'aws-access-key' = 'AKIA[A-Z0-9]{16}'
+    'private-key' = '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+    'bearer-token' = '(?i)Authorization\s*:\s*Bearer\s+[A-Za-z0-9._~+/=-]{12,}'
+}
+
+foreach ($file in $textFiles) {
+    $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
+    $relative = Get-RelativePath -Path $file.FullName
+
+    foreach ($entry in $forbiddenPatterns.GetEnumerator()) {
+        if ($content -match $entry.Value) {
+            Add-Failure "$relative contains forbidden wording: $($entry.Key)."
+        }
+    }
+
+    if ($content -match '(?m)(?:[A-Za-z]:\\|/Users/|/home/[A-Za-z0-9._-]+/)') {
+        Add-Failure "$relative contains a machine-specific absolute path."
+    }
+
+    foreach ($entry in $secretPatterns.GetEnumerator()) {
+        if ($content -match $entry.Value) {
+            Add-Failure "$relative contains a possible secret: $($entry.Key)."
+        }
+    }
+
+    if ($file.Extension -ne '.md') {
+        continue
+    }
+
+    $matches = [regex]::Matches($content, '(?<!\!)\[[^\]]+\]\(([^)]+)\)')
+    foreach ($match in $matches) {
+        $target = $match.Groups[1].Value.Trim().Trim('<', '>')
+        if ($target -match '^(?:https?://|mailto:|#)') {
+            continue
+        }
+
+        $pathOnly = ($target -split '[?#]', 2)[0]
+        if ([string]::IsNullOrWhiteSpace($pathOnly)) {
+            continue
+        }
+        if ($pathOnly.StartsWith('/')) {
+            Add-Failure "$relative contains root-absolute link: $target"
+            continue
+        }
+
+        try {
+            $resolvedTarget = [IO.Path]::GetFullPath((Join-Path $file.DirectoryName $pathOnly))
+        }
+        catch {
+            Add-Failure "$relative contains invalid link target: $target"
+            continue
+        }
+
+        if (-not $resolvedTarget.StartsWith($repoRoot, [StringComparison]::OrdinalIgnoreCase)) {
+            Add-Failure "$relative contains a link outside the repository: $target"
+        }
+        elseif (-not (Test-Path -LiteralPath $resolvedTarget)) {
+            Add-Failure "$relative contains a broken relative link: $target"
+        }
+    }
+}
+
+$requiredFiles = @(
+    'README.md',
+    'README.en.md',
+    'LICENSE',
+    'NOTICE.md',
+    'DISCLAIMER.md',
+    'SECURITY.md',
+    'CONTRIBUTING.md',
+    '.github/ISSUE_TEMPLATE/bug-report.yml',
+    '.github/ISSUE_TEMPLATE/documentation.yml',
+    '.github/ISSUE_TEMPLATE/config.yml',
+    '.github/workflows/docs.yml'
+)
+
+foreach ($relative in $requiredFiles) {
+    if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relative))) {
+        Add-Failure "Missing required file: $relative"
+    }
+}
+
+$issueForms = Get-ChildItem -LiteralPath (Join-Path $repoRoot '.github/ISSUE_TEMPLATE') -Filter '*.yml' -File |
+    Where-Object Name -ne 'config.yml'
+foreach ($form in $issueForms) {
+    $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $form.FullName
+    foreach ($requiredKey in @('name:', 'description:', 'body:', 'validations:', 'required: true')) {
+        if ($content -notmatch "(?m)^\s*$([regex]::Escape($requiredKey))") {
+            Add-Failure "$($form.Name) is missing required Issue Form metadata: $requiredKey"
+        }
+    }
+}
+
+$workflow = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $repoRoot '.github/workflows/docs.yml')
+foreach ($requiredWorkflowText in @('permissions:', 'contents: read', 'windows-latest', 'Test-Docs.ps1')) {
+    if ($workflow -notmatch [regex]::Escape($requiredWorkflowText)) {
+        Add-Failure "Documentation workflow is missing: $requiredWorkflowText"
+    }
+}
+
+if ($failures.Count -gt 0) {
+    Write-Host "Documentation checks failed ($($failures.Count)):" -ForegroundColor Red
+    foreach ($failure in $failures) {
+        Write-Host " - $failure" -ForegroundColor Red
+    }
+    exit 1
+}
+
+Write-Host "Documentation checks passed." -ForegroundColor Green
+Write-Host "Checked $($textFiles.Count) Markdown/YAML files and $($metadataFiles.Count) metadata pages."

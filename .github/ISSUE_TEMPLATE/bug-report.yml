@@ -1,0 +1,86 @@
+name: Windows problem report
+description: Report a reproducible installation, startup, configuration, network, authentication, or MCP documentation gap.
+title: "[Windows]: "
+labels:
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste credentials, cookies, verification codes, private source, full profiles, or official binaries. For exploitable security issues, use private vulnerability reporting instead.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Both
+        - Documentation only
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Product version
+      description: Copy the visible version number. Do not attach an installer.
+      placeholder: "Example: version shown in About or by claude --version"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows edition, version, and architecture
+      placeholder: "Example: Windows 11, 64-bit"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Failure stage
+      options:
+        - Download
+        - Install or update
+        - Launch or rendering
+        - Login or device verification
+        - Network, DNS, TLS, or proxy
+        - JSON or PATH configuration
+        - MCP
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Numbered steps using only information safe to publish.
+      placeholder: |
+        1. Start from...
+        2. Run or click...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and redacted error
+      description: Keep only the smallest relevant excerpt and replace personal data consistently.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I removed credentials, cookies, verification codes, personal data, private paths, private source, and official binaries.
+          required: true
+        - label: I confirmed this is not an exploitable security vulnerability.
+          required: true
+        - label: I checked the error index and the applicable service's current terms and supported regions.
+          required: true
