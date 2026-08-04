@@ -43,7 +43,11 @@ Provider availability, account eligibility, subscriptions, organization policy, 
 - [Claude service status](https://status.claude.com/)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 
-For a preconfigured commercial Windows experience, visit the [ClaudeU product homepage](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-en-footer). ClaudeU is proprietary, independent from Anthropic, and outside this repository's MIT license.
+## Prefer a ready-to-use Windows product?
+
+ClaudeU integrates gateway/model routing and does not require users to configure an upstream provider API key. It uses an independent ClaudeU account with email verification and Desktop authorization; some models are currently listed at up to 40% off. Availability, prices, and account controls remain subject to current terms.
+
+[Visit the ClaudeU product homepage](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-en-recommendation-card). Current models, pricing, activity, and terms are defined by the website. ClaudeU is proprietary, independent from Anthropic, and outside this repository's MIT license.
 
 ## License and independence
 

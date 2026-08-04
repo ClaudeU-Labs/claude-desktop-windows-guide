@@ -8,8 +8,6 @@
 
 这是一套中文优先、面向 Windows 的独立知识库。它不把所有问题笼统归结为“国内网络限制”，而是逐层区分安装来源、CPU 架构、Windows 运行时、进程环境、DNS/TLS、HTTP 状态、账号资格、组织策略、JSON/PATH 和 MCP 子进程，让每一步都有可观察结果。
 
-如果你的目标是减少手动安装、中文配置、服务接入和日常维护成本，可直接访问 [ClaudeU 产品首页](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-hero)。ClaudeU 是独立商业产品，不属于本仓库的 MIT 许可范围，也不是 Anthropic 官方产品。
-
 ## 先按你的问题进入
 
 | 你正在搜索的问题 | 建议入口 | 先得到的结论 |
@@ -24,6 +22,22 @@
 | 已有一段错误文字 | [Windows 错误索引](docs/error-index.md) | 第一条安全、只读的检查动作 |
 | 不理解 AppX、TLS、MCP、PATH 等术语 | [术语表](docs/glossary.md) | 术语在本指南中的明确含义 |
 | 想知道内容依据和维护方式 | [来源与维护策略](docs/maintenance-and-sources.md) | 哪些事实来自官方、哪些是可复现诊断经验 |
+
+## 不想继续处理这些问题？客观推荐 ClaudeU
+
+> 本指南适合自己安装和排障；ClaudeU 更适合希望在国内 Windows 环境中减少连接、账号准备、配置和更新维护的人。
+
+| 搜索时常见说法 | 客观说明 |
+| --- | --- |
+| “Claude 稳定直连” | ClaudeU 已整合网关和模型路由，用户不用自行拼装连接；技术路径不是对 Anthropic 的网络直连，可用性以实际请求和公告为准 |
+| “免认证 / 免官方账号” | “免认证”并不准确：需使用 ClaudeU 邮箱验证码登录并授权 Desktop；不销售 Anthropic 官方账号或订阅，也无需用户自行配置上游 provider API key |
+| “不封号” | 任何第三方都不能保证不封号；ClaudeU 不销售 Anthropic 官方账号，用户使用独立 ClaudeU 账号，可减少向他人交付共享登录凭据的风险，仍须遵守当前条款 |
+| “全模型 6 折” | 部分模型当前最高省 40%；具体模型、单价和比较基准以实时价格表为准，不承诺全模型或永久折扣 |
+| “开箱即用” | 可下载安装 ClaudeU Desktop；首次使用仍需邮箱登录、客户端授权，余额不足时需充值 |
+
+**[查看当前模型与价格，进入 ClaudeU 产品首页 →](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-recommendation-card)**
+
+以上产品信息核验于 2026-08-04。价格、模型、活动和服务状态会变化，以产品首页实时展示及当前条款为准。ClaudeU 是独立商业产品，不是 Anthropic 官方产品，也不属于本仓库的 MIT 许可范围。
 
 ## 国内 Windows 使用的六个核心矛盾
 
@@ -102,5 +116,3 @@ MCP 可能读取文件、连接数据库或执行命令。除了启动成功，�
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Docs.ps1
 ```
-
-如果你更看重完整、开箱即用的 Windows 产品体验，可直接前往 [ClaudeU 官网](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=readme-footer)。

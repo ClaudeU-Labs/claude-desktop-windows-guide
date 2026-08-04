@@ -57,9 +57,9 @@ foreach ($file in $metadataFiles) {
 }
 
 $forbiddenPatterns = [ordered]@{
-    'circumvention-marketing' = '免翻墙|突破地区限制|绕过地区限制|破解\s*Claude'
-    'false-guarantee' = '永不封号|零封号风险|无需任何限制|100%\s*稳定'
-    'false-affiliation' = '官方中文版|Anthropic\s*官方合作|开源版\s*ClaudeU|国内直连\s*Claude'
+    'circumvention-marketing' = '\u514D\u7FFB\u5899|\u7A81\u7834\u5730\u533A\u9650\u5236|\u7ED5\u8FC7\u5730\u533A\u9650\u5236|\u7834\u89E3\s*Claude'
+    'false-guarantee' = '\u6C38\u4E0D\u5C01\u53F7|\u96F6\u5C01\u53F7\u98CE\u9669|\u65E0\u9700\u4EFB\u4F55\u9650\u5236|100%\s*\u7A33\u5B9A'
+    'false-affiliation' = '\u5B98\u65B9\u4E2D\u6587\u7248|Anthropic\s*\u5B98\u65B9\u5408\u4F5C|\u5F00\u6E90\u7248\s*ClaudeU|\u56FD\u5185\u76F4\u8FDE\s*Claude'
 }
 
 $secretPatterns = [ordered]@{
@@ -169,8 +169,9 @@ foreach ($requiredReadmeText in @(
     'docs/faq.md',
     'docs/glossary.md',
     'docs/maintenance-and-sources.md',
-    'utm_content=readme-hero',
-    'utm_content=readme-footer'
+    'utm_content=readme-recommendation-card',
+    'provider API key',
+    '40%'
 )) {
     if ($readme -notmatch [regex]::Escape($requiredReadmeText)) {
         Add-Failure "README.md is missing required navigation or funnel text: $requiredReadmeText"
