@@ -44,6 +44,21 @@ Model Context Protocol（MCP）让客户端通过定义明确的接口连接本�
 
 先按 [配置 JSON 与 PATH](configuration.md) 验证 JSON 和命令解析。真实凭据不要直接写进共享示例。
 
+## Windows 里看不到本地 MCP
+
+如果桌面能打开、命令式本地 MCP 却没有显示，先核对当前应用模式和实际读取的配置。个人漫游位置、MSIX 和第三方部署可能同时留有不同文件。已有 Windows 版本样本报告过编辑入口与应用读写路径不同，只凭文件存在无法判定当前读取了哪一份。 [Claude 本地 MCP 帮助](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) · [Windows MSIX 版本样本](https://github.com/anthropics/claude-code/issues/26073#issuecomment-6868988457)
+
+1. 记录 Claude Desktop 版本、安装来源和当前模式。已有 Python 3 时，可在仓库根目录运行下面的第一条命令，只列四个候选文件是否存在。
+2. 选择明确要查的本地 JSON 后再运行第二条。把示例路径换成你的文件。
+3. `checked_local_stdio_shape` 表示完成了结构检查。查看 `stdio_shape_ok` 确认通过项计数，再从当前应用的 MCP 列表和日志确认客户端读取及进程是否启动。
+
+```powershell
+py -3 .\scripts\inspect_local_mcp.py
+py -3 .\scripts\inspect_local_mcp.py --config ".\config.json"
+```
+
+检查脚本只读本地文件，输出为状态、计数或错误位置。报障时可粘贴这一段输出和版本信息。 [查看脚本源码](../scripts/inspect_local_mcp.py)
+
 ## 一次只验证一个服务
 
 1. 退出 Claude Desktop；
@@ -95,4 +110,4 @@ Model Context Protocol（MCP）让客户端通过定义明确的接口连接本�
 
 提供服务名称、来源链接、版本、启动命令名称、错误类型和脱敏日志。隐藏参数中的 Token、内部地址、用户名和本地项目名。参见 [日志与隐私](logs-and-privacy.md)。
 
-如果你希望减少 MCP 与 Windows 环境的手动配置工作，可访问 [ClaudeU 产品首页](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=mcp-basics-footer)。
+如需查看网页版步骤，可从下方主页搜索「Windows 安装」，在安装指南中选择「本地 MCP 不显示」。 [ClaudeU 产品首页](https://claudeu.com/?utm_source=github&utm_medium=organic&utm_campaign=claude-desktop-windows-guide&utm_content=mcp-basics-footer)。
