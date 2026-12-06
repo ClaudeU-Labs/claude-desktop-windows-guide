@@ -34,6 +34,17 @@
 
 不要仅凭文件名、图标或下载页面文案判断来源。不要把官方安装文件上传到 Issue。
 
+
+### 已下载文件的只读核对
+
+在当前用户的 PowerShell 中，把示例路径换成实际安装文件。先阅读[核对脚本](../scripts/Inspect-DesktopInstaller.ps1)，再使用组织允许的运行方式。
+
+```powershell
+./Inspect-DesktopInstaller.ps1 -LiteralPath 'C:/Downloads/ClaudeSetup.exe'
+```
+
+脚本读取 Windows 签名状态、签名者及 SHA-256。单个 MSIX 或 AppX 还会显示清单声明的版本和架构。使用来源可信、与该版本对应的 SHA-256 时，可以传入 `-ExpectedSha256` 进行比对。EXE 的 MSIX 清单字段留空。若状态异常或发布者不符，记录结果并回到官方来源或交给 IT。
+
 建议为自己的环境保留一条不含敏感信息的来源记录：
 
 ```text
