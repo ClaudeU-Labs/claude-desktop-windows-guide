@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | Claude Desktop Windows 怎么安装 | [官方安装与版本检查](docs/install-and-version.md) | 来源、架构、版本和实际运行入口 |
 | Claude Desktop 安装失败、打不开、白屏 | [Windows、MSIX 与 WebView2](docs/windows-runtime.md) | 故障发生在下载、安装、注册、启动还是渲染 |
+| 桌面版更新后从开始菜单也打不开 | [自动更新后打不开](docs/update-wont-open.md) | 找到 MSIX 部署和首次启动的两段记录 |
 | Claude Code Windows 命令找不到 | [配置 JSON 与 PATH](docs/configuration.md) | 当前进程解析到了哪个命令和配置 |
 | Claude 国内网络超时、证书或代理错误 | [网络、DNS、TLS 与代理诊断](docs/network-diagnostics.md) | DNS、TCP、TLS、HTTP 或应用层中的哪一层失败 |
 | Claude 登录失败、401、403、设备验证 | [认证错误识别](docs/auth-errors.md) | 本地故障、凭据问题、账号资格或组织政策 |

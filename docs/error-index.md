@@ -9,6 +9,7 @@
 | `command not found`、无法识别 `claude` | PATH | [配置](configuration.md) | `where.exe claude` |
 | JSON parse、unexpected token | 配置 | [配置](configuration.md) | `ConvertFrom-Json` |
 | MSIX/AppX 安装错误 | Windows 安装 | [Windows runtime](windows-runtime.md) | 记录错误码和包状态 |
+| 更新后点开始菜单没有窗口，事件 208/215 或 `0x80070020`、`0x80070002` | Windows 应用启动 | [更新后打不开](update-wont-open.md) | 对齐部署与启动的时间，记录包名和错码 |
 | 下载页可开但安装文件不匹配 | 来源/架构 | [安装与版本](install-and-version.md) | 确认官方入口和 x64/arm64 |
 | 白屏、窗口空白 | 渲染/网络 | [Windows runtime](windows-runtime.md) | 检查 WebView2 和网络层级 |
 | 文件被占用、无法更新 | 进程锁 | [Windows runtime](windows-runtime.md) | 记录残留进程后重启 |
